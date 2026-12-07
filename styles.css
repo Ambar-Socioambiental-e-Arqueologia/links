@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+  --ink: #3d210e;
+  --amber: #b35c0b;
+  --accent: #bd741d;
+  --paper: #f9dfa9;
+  --cream: #fff4d8;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    place-items: center;
+    background-color: #f5d394;
+    background-image: url("assets/papel.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.contact-card {
+  width: min(100%, 32rem);
+  padding: clamp(1.3rem, 4vw, 2.5rem) clamp(1rem, 5vw, 2rem) 3.5rem;
+  text-align: center;
+}
+.brand-mark { display: block; width: clamp(8.3rem, 36vw, 11.5rem); height: auto; margin: 0 auto .2rem; }
+.brand h1 { font-family: 'Courier New', monospace; font-size: clamp(3rem, 12vw, 4.5rem); letter-spacing: .06em; line-height: 1; margin: 0; font-weight: 700; }
+.brand-description { font-family: 'Courier New', monospace; font-weight: 700; font-size: clamp(1rem, 4.3vw, 1.5rem); line-height: 1.35; letter-spacing: .045em; text-transform: uppercase; margin: .3rem 0 0; }
+.contacts { margin-top: 1.3rem; }
+.ornament { display: flex; align-items: center; gap: .55rem; width: 72%; margin: 0 auto; color: var(--accent); }
+.ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: currentColor; }
+.ornament span { width: .55rem; height: .55rem; background: currentColor; transform: rotate(45deg); }
+h2 { font-size: clamp(1.15rem, 5vw, 1.55rem); font-weight: 600; margin: .8rem 0 1rem; }
+nav { display: grid; gap: .75rem; }
+.contact-link { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 1.1rem; gap: .8rem; align-items: center; min-height: 4.4rem; padding: .75rem .9rem; border: 1.5px solid var(--ink); border-radius: .85rem; text-align: left; color: inherit; text-decoration: none; background: #fff0ca38; transition: background-color .15s, transform .15s; }
+.contact-link--primary { color: var(--cream); background: linear-gradient(135deg, #b35c0b, #934108); border-color: #a3510b; }
+.contact-icon { border-right: 1px solid currentColor; padding-right: .75rem; display: grid; place-items: center; align-self: stretch; }
+.contact-icon svg { width: 1.9rem; height: 1.9rem; }
+.contact-copy { display: grid; gap: .18rem; min-width: 0; }
+.contact-copy strong { font-size: 1.32rem; line-height: 1.1; }
+.contact-copy > span { font-size: clamp(.78rem, 3.2vw, .98rem); line-height: 1.3; overflow-wrap: anywhere; }
+.chevron { width: 1.1rem; height: 1.1rem; }
+.contact-link:focus-visible { outline: 3px solid #633200; outline-offset: 4px; }
+@media (hover: hover) { .contact-link:hover { transform: translateY(-2px); background-color: #fff1ce; } .contact-link--primary:hover { background: #873a08; } }
+.contact-link:active { transform: scale(.985); }
+footer { display: flex; align-items: center; gap: .55rem; margin-top: 1.8rem; font-size: .72rem; line-height: 1.4; }
+footer::before, footer::after { content: ''; background: var(--accent); height: 1px; flex: 1 0 .7rem; }
+.landscape { position: absolute; z-index: -1; inset: auto 0 0; height: 4rem; pointer-events: none; background: url('assets/relevo.svg') center bottom / 100% 100% no-repeat; }
+@media (min-width: 700px) { .contact-card { padding-top: 2rem; } .landscape { height: 7rem; } }
+@media (prefers-reduced-motion: reduce) { .contact-link { transition: none; } }
